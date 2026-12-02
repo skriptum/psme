@@ -3,6 +3,7 @@ title: "Tanks or Teachers?"
 subtitle: "Military spending meets Solow model"
 institute: "economic growth"
 author: "Marten WALK"
+number-sections: false
 toc: false
 format: 
   diaquarto-typst:
@@ -11,13 +12,12 @@ format:
     # title-color: "8b0000" # Any Hex code for the title color (without #)
     theme: full
     toc: False
-    counter: "dot-section"
+    counter: "dot"
   beamer:
     theme: Boadilla
     colortheme: beaver
 ---
 
-# Motivation
 
 ## Motivation
 
@@ -34,11 +34,14 @@ format:
 
 ![](./imgs/both.png){width=80% fig-align=center}
 
+
+\
+
 > **The cost of one modern heavy bomber is this: a modern brick school in more than 30 cities**. It is two electric power plants, each serving a town of 60,000 population. It is two fine, fully equipped hospitals. It is some fifty miles of concrete pavement.
 >
 > _~Dwight D. Eisenhower: "Chance for Peace" 1953_
 
-# Model
+## Model
 
 normal MRW-type Solow
 
@@ -149,7 +152,7 @@ And then substituting $D'(m) = -\sigma z(m)$ and $D(m)$, gives the final
 
 
 
-# Optimum
+
 
 ## Optimum
 
@@ -211,10 +214,10 @@ Politics
 **Limitations:** Assumptions, Rationality, Functional Form, ... 
 
 
-
-
-
 > Every gun that is made, every warship launched, every rocket fired signifies, in the final sense, a theft from those who hunger and are not fed, those who are cold and are not clothed.
 >
 > _~ Dwight D. Eisenhower: "Chance for Peace" 1953_
 
+
+
+# Fin

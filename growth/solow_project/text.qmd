@@ -3,42 +3,60 @@ format:
   pdf:
     number-sections: true
 toc: true
-title: "Tanks or Teachers"
-subtitle: "Introducing military spending in the Solow model"
+toc-depth: 1
+title: "Tanks or Teachers?"
+subtitle: "Military spending trade-offs and the Solow model"
 author: "Marten WALK"
 institute: "Paris 1"
 bibliography: growth.bib
+link-citations: true
 ---
 
+`\pagenumbering{gobble}`{=latex}
 
+{{< pagebreak >}}
 
+`\pagenumbering{arabic}`{=latex}
 
+## Introduction
 
+>*The cost of one modern heavy bomber is this: a modern brick school in more than 30 cities. It is two electric power plants, each serving a town of 60,000 population. It is two fine, fully equipped hospitals. It is some fifty miles of concrete pavement.*
+>
+>*@eisenhowerChancePeaceSpeech1963*
 
+What is a society willing to give up to be safe? Should it spend money on a military, which protects the population as well as economy, but does not buy anything directly; or dedicate resources to other priorities. This inherent tradeoff has been debated for almost as long as we have societies: be it the "beating of swords into ploughshares" in the Old Testament, the debates on Guns versus Butter around the first World War, or Dwight D. Eisenhowers famous "Chance for Peace" speech quoted above. 
+
+With the new NATO target demanding 5% of GDP to be spent on the military [@natoHagueSummitDeclaration2025], these debates are back on the political agenda in western countries. After the long period of stability following the "End of History" [@fukuyamaEndHistory1989a] and the accompanying peace dividend, suddenly policymakers face though decisions on which budgets to cut to finance the rising military spending, particularly given the current environment of low growth. 
+
+Many different social sciences have been researching military spending from different angles. @schellingArmsInfluence1966, in his seminal book, explores the game-theoretical side of it, explaining the role of military spending as a deterrene and bargaining power. @thompsonTaxationNationalDefense1974 provides a theoretical argument of how countries should finance national defense. He derives an optimal tax structure in a model with aggression by other states, and shows that it is rougly equivalent to the US tax system. @powellGunsButterAnarchy1993 formalizes the notion of a tradeoff between domestic ends and military power in a system of two states, and show that optimal military spending depends on countries expected payoff to fighting and their willingness to accept risks. 
+
+In this paper, I aim to model the decision making process in a closed economy between two priorities: military spending and education spending. The latter often features in popular media and public debates as the victim of the former (e.g in France [@cosnardRearmamentDriveForces2025] or Germany [@hoyerUnlikelyRiseGermanys2023]).  Empirical studies show as well that there are significant long-term tradeoffs between the two [@mintzGunsButterIndirect1991]. I therefore assume it to be a plausible and straightforward way to map the decision process between protection spending and long-term investment by the government. 
+
+I incorporate both sectors into the Solow model [@solowContributionTheoryEconomic1956], with a military that deters and protects the two production factors human capital and physical capital. It's effect varies with the proportion of output spent on the military, the perceived risk of war as well as the effectiveness of the military. I show that this simple model can help us to understand why countries invest into the military.
 
 {{< pagebreak >}}
 
 ## Theoretical Framework
 
-I start with a basic Solow model with a Cobb-Douglas production function à la @mankiwContributionEmpiricsEconomic1992:
+I start with human-capital extended Solow model with a Cobb-Douglas production function à la @mankiwContributionEmpiricsEconomic1992:
 
 $$
-Y = K^\alpha H^\beta L^{1-\alpha-\beta}
+Y = K^\alpha H^\beta L^{1-\alpha-\beta} \quad \text{with } \alpha+\beta<1
 $$
 
-with physical capital $K$, human capital $H$, and population $L$. Note that there is no stock for military, as it is assumed to be neither a productive good nor a consumer good and therefore not contribute to the the steady state of the economy. 
+$K$ denotes physical capital, $H$ human capital, and $L$ the population. Note that the military does not feautre in this equation, as it is assumed to be neither a productive good nor a consumer good and therefore not contribute to the output of the economy. 
 
-There exists a government, that taxes the economy with a fixed amount $\tau$. I model government spending to be either spent on human capital ($e$) or the military ($m$):
+There exists a government, that taxes the economy with a fixed amount $\tau$. I model government spending to either go towards human capital formation ($e$) or the military ($m$):
 
 $$
-G = t Y \text{ with } t = m+e
+G = t Y \text{ with } \tau = m+e
 $$
 
-Spending on the military protects the economy's production factors, e.g from physical destruction or lost human capital due to conscription. Spending more on the military protects better. This can be thought of in two different ways: either as a deterrence, with a larger military reducing the ex-ante risk of war breaking out, or as a better protection ex-post against destruction in case of war (think air-defense systems). 
+Spending on the military protects the economy's production factors, e.g from physical destruction or lost human capital due to conscription. Spending more on the military protects better. This can be thought of in two different ways: either as a deterrence, with a larger military spending reducing the ex-ante risk of war breaking out, or as a better protection ex-post against destruction in case of war (think air-defense systems). 
 
-Therefore, I define a function $z(m)$, that describes this relationship. $z$ can be thought as the "war risk". It has to fulfill three different requirements:
+Therefore, I define a function $z(m)$, that describes this relationship. $z(m)$ can be thought of as the "war risk". A plausible function has to fulfill at least three requirements:
 
-1. A higher spending on military should reduce the war risk: $z'(m) < 0$
+1. A higher spending on military should reduce the war risk: $z'(m) < 0$. To put it simply, more tanks protect better.
 2. There are diminishing returns on military spending. The 1000th tank will not provide as much protection as the first one: $z''(m) > 0$
 3. In case of no military spending, the war risk should represent the expected losses that a war would cause ($z(0) = z_0$). This can be thought of as a combination of the 2 factors mentioned above: the "natural risk of war" ex-ante, as well as the expected destruction in case of war ex-post. It is irrelevant, which of these 2 factors have a bigger impact; $z_0$ will be treated as a black box.
 
@@ -50,23 +68,25 @@ z(m) = z_0 e^{-\sigma m}
 }
 $$
 
-$\sigma$ is a measurement of the effectiveness of military spending. It represents the fact that there are ways to spend on the military that have a stronger deterrence effect (e.g nuclear weapons) or provide better protection (e.g advanced air-defense systems) than others, and therefore are more effective to reduce the war risk. 
+$\sigma$ is a measurement of the effectiveness of military spending. It represents the fact that there are ways to spend on the military that have a stronger deterrence effect (e.g nuclear weapons) or provide better protection (e.g advanced air-defense systems) than others, and therefore are more effective to reduce the war risk. Note that there are myriad ways to model the relationship between $z$ and $m$, which could change the behavior of the model quite significantly (i.e different functional forms). I would posit though, that this characterisation is a plausible assumption, and behaves intuitively as one would expect. 
 
-This function is now added to the respective laws of motion for physical capital
+$z(m)$ is now added to the respective laws of motion for human and physical capital. For simplicity, I assume that $z(m)$ is the same for both stocks of capital.
 
 $$
 \dot{k} = \overbrace{s(1-t)y}^{\text{investment}} - \overbrace{(n+d)k}^{\text{depreciation}} - \overbrace{z(m)k}^{\text{war risk}}
 $$
 
-as well as human capital
+
 
 $$
 \dot{h} = \overbrace{(t-m)y}^{\text{education spending}} - (n+d)h-z(m)h
 $$
 
+
+
 ### Finding an Equilibirum
 
-As usual, we set both Laws of Motion equal to zero (with $D(m) = (n+d)+z(m)$)
+As usual, both Laws of Motion are set equal to zero (with $D(m) = (n+d)+z(m)$)
 
 $$
 \dot{k} = s(1-t)y - D(m)k \to k^* = \frac{s(1-t)}{D(m)}y
@@ -115,6 +135,8 @@ $$
 $$
 
 After substituting $D'(m) = -\sigma z(m)$ and $D(m) = (n+d)+z(m)$, this yields
+
+### The steady state
 
 $$
 \boxed{
@@ -169,7 +191,7 @@ $$
 
 ### Numerical solution 
 
-Solving for different values of the war risk $z_0$ yields the following optimal miliatry spending, education spending. I also report the income gain in these scenarios compared with spending nothing on the military. [^3]
+Solving for different values of the war risk $z_0$ yields the following optimal miliatry spending and education spending. I also report the income gain in these scenarios compared with no military. [^3]
 
 ::: {#tbl-results}
 | z_0 (%) | Optimal military share m* (% GDP) | Education spending (% GDP) | Income gain vs m = 0 (%) |
@@ -183,7 +205,7 @@ Optimal military shares given different threat levels ($\sigma=10$)
 
 :::
 
-As expected, a higher threat $z_0$ raises the optimal military share $m$. In the optimal scenario with a given $z_0 = 0.1$, close to five percent of output would be spent on the military (very close to the NATO target). This spending would raise the economy's output by 17.7% compared to having no military.
+As expected, a higher threat $z_0$ raises the optimal military share $m$. In the optimal scenario with a given $z_0 = 0.1$, close to five percent of output would be spent on the military (very similar to the NATO target). This spending would raise the economy's output by 17.7% compared to having no military.
 
 Military spending also exhibits diminishing marginal returns. Increasing $z_0$ from 10% to 20% does not lead to an equivalent increase in $m^*$, altough it more than doubles the income gain compared to no military spending. 
 
@@ -194,9 +216,9 @@ Military spending also exhibits diminishing marginal returns. Increasing $z_0$ f
 
 @fig-m plots the steady-state paths for output, physical capital, and human capital over different military shares (with $z_0=0.1, \sigma=10)$. The y-axis is presented as the steady-state value of $k^*,y^*,h^*$ given $m$, divided by it's value with no military spending. As calculated above, $m^* = 4.8\%$ of output, with an income gain of 17.7%. At this optimum, the relative values of $k^*$ and $h^*$ are 158.2 and 103.1 respectively.
 
-The path for steady-state human capital peaks at a lower military share. As a higher military spending crowds out spending on education from tax revenues, the human capital gain of protection is decreasing faster than output. 
+The path for steady-state human capital peaks below the optimal military share. As a higher military spending crowds out spending on education from tax revenues, the human capital gain of protection is decreasing faster than total output. 
 
-This reduction is offset by increased physical capital. The steady-state values of $k^*$ are maximised at $m = 7.16\%$ (compared to 2.8% for $h^*$). As physical capital investments are not impacted by higher military spending, the relative value of $k^*$ continues to grow for much longer than human capital. 
+This reduction is offset by increased physical capital. The steady-state values of $k^*$ are maximised at $m = 7.16\%$ (compared to 2.8% for $h^*$). As physical capital investments are not impacted by higher military spending, the relative value of $k^*$ continues to grow for much longer than human capital, before being impacted by lower total output. 
 
 ![Steady-state outputs by military share ($z_0=0.1, \sigma=10$)](steady_state_outputs.png){#fig-m}
 
@@ -204,20 +226,58 @@ This reduction is offset by increased physical capital. The steady-state values 
 
 ## Discussion
 
+### Limitations
+
+A major limitation of this approach is the fact that $m$ is modelled as a flow variable. A more realistic assumption would be to think of the military deterrence / protection effect being dependent on the build up of  military capabilities. A country would need to invest in a military stock, with $z(m)$ lagging the build-up and conditional on continued commitments. My flow variable approach prohibits the representation of these transition paths and the effects of high military spending in some years on the future. On the other hand, the stock and flow approach would converge in the long-term steady state, as the former will be proportional to the latter. Adding the stock would just complicate this analysis and introduce another law of motion. Nonetheless, it could provide an interesting future expansion of this model.
+
+Another limitation related to my characterisation of military spending is the absence of spill-over effects. In the real-world, spending on defence will partly flow back to the economy, in the form of income to households as well as dual-use productive goods. Additionally, investment in military can crowd-in / crowd-out private investment. However, the debate in the literature on the direction / magnitude of the this effect is still out (e.g @barroMacroeconomicEffectsGovernment2011 find a crowding out effect of defense spending, while @antolin-diazLongRunEffectsGovernment2025 find a crowding-in). 
+
+Extending the model with positive spillovers (to income, human capital and physical capital) would increase the marginal benefit of military spending, so the optimal $m^*$ rises. The baseline results and formulaes I calculated therefore have to be interpreted as the lower bound optimal values of $m$. Still, I would say that my basic characteristics hold (one cannot consume tanks, therefore $m$ does not add to output), and should point in the right direction, even though they are heaviliy simplified.
+
+Additional extensions could come from modelling $z(m)$ differently for both stocks of capital. Currently, the war risk affects human capital and physcal capital in the same way. On the one hand, one plausible assumption could be that war impacts physical capital much stronger than human capital, trough widespread bombing of infrastructure and buildings often featuring in modern conflicts. On the other hand, recent migration waves have shown that wars can create large amounts of refugees, reducing human capital in their home country. Which effect outweighs the other is probably distinct for each conflict, with the specifics very hard to model, and therefore this simple version should be sufficient. 
+
+As most neoclassical approaches, this model relies on the assumption of rationality. I assume that policymakers adjust military spending as a reaction to the threat $z_0$ and $\sigma$. Realistically, defence budgets are determined by many different variables, e.g the aforementioned spillover effects, rent-seeking by defense companies, or just simply the politics of the budget process. 
+
+### Political implications
+
+This is related to another limitation: $z_0$ is not measurable, but rather an estimation by policymakers. But it is also an insight the model provides. Different attitudes towards military spending among different parties in a democracy might be dependent on the perceived threat. Groups that favor higher budgets could perceive the risk of being invaded as higher than ones that are are in favor of lower military spending. This is consistent with evidence from german surveys, which show that voters of parties that oppose a budgetary expansion of the the Bundeswehr (the german army) think of Russia as less of a threat than voters of other parties (@ZwischenKriegsangstUnd2024).
+
+The years of the peace-dividend after the end of the Cold War, with lower military spending, could therefore be thought of as a reaction to this. There was a common understanding across the political spectrum about the so-called "End of History", with one global hegemon securing global peace, and therefore a reduced need of military spending.
+
+Additionally, this model can explain why countries invest in nuclear bomb programs. Building a functioning bomb would reduce $z(m)$ immensely, as the effectiveness in deterring increases ($\lim_{\sigma \to \infty} z(m) = 0$). In the optimal scenario, this would allow policymakers to reduce military spending. This however cannot be harmonised with the fact that most nuclear forces today also spend considerable percentages of their GDP on their military. 
+
+{{< pagebreak >}}
+
+## Conclusion
+
+With this paper, I tried to show that a simple extension to the human-capital adjusted Solow model can go a long way in explaining why countries spend on their military, even in the face of considerable tradeoffs. The decision is dependent on the perceived war threat, the effectiveness of the military in deterring said threat, as well as the structure of the tax base. In this model, military spending balances the marginal cost in the form of reduced human capital investment with the marginal benefit of protecting both capital stocks from destruction. A range of possible extensions could be explored from this foundation, including modelling the stock of military, different depreciation rates, as well as incorporating spillovers. 
+
+This approach can explain why different countries invest a different share of their GDP into defense, as well as why they would invest in different types of weaponry. It mirrors political debates in the real world in a highly simplified manner, where different perceptions of the risk of war create different attitudes toward military spending.   
+
+In the end, military spending remains a highly political decision. Models can go some way in rationalising this decision, but it will always be a question of tradeoffs. In this model, it is education spending, inspired by current debates, in other times it was food production (as in the Guns vs. Butter debate). 
+
+To conclude, let me return to another passage from the speech quoted in the beginning, that encapsulates the stark reality of this tradeoff:
+
+> *Every gun that is made, every warship launched, every rocket fired signifies, in the final sense, a theft from those who hunger and are not fed, those who are cold and are not clothed.*
+>
+> *@eisenhowerChancePeaceSpeech1963*
+
 
 
 {{< pagebreak >}}
 
-## Appendix
+`\pagenumbering{roman}`{=latex}
 
-### Python code for Table 1 {#sec-python-1}
+## Appendix {.unnumbered}
+
+### Python code for Table 1 {#sec-python-1 .unnumbered}
 
 ```python
 #%%
 import numpy as np
 import pandas as pd
 
-# Parameters
+# Parametrs
 alpha = beta = 1 / 3     # output elasticities of physical and human capital
 A = 0.05                 # ordinary depreciation (n + delta)
 sigma = 10               # effectiveness of military spending
@@ -229,13 +289,13 @@ def income(m, z0):
     D = A + z0 * np.exp(-sigma * m) # total depreciation
     return ((tau - m)**beta*D**(-(alpha+beta)))**(1 / (1-alpha-beta))
 
-m_grid = np.linspace(0, tau * 0.999, 20000)       # candidate military shares
+m_grid = np.linspace(0, tau * 0.999, 20000) # candidate military shares
 
 #%%
 rows = []
 for z0 in [0.00, 0.05, 0.10, 0.20]:
     y = income(m_grid, z0)
-    m_star = m_grid[np.argmax(y)] # share that maximizes steady-state income
+    m_star = m_grid[np.argmax(y)] # m max over the grid of all values
     gain = income(m_star, z0) / income(0, z0) - 1 # income at m* relative
     rows.append({
         "Threat z0 (%)": 100 * z0,
@@ -250,7 +310,7 @@ print(pd.DataFrame(rows).to_markdown(index=False))
 print(pd.DataFrame(rows).to_latex(index=False, float_format="%.2f"))
 ```
 
-### Python code for Figure 1 {#sec-python-2}
+### Python code for Figure 1 {#sec-python-2 .unnumbered}
 
 ```python
 #%% 
@@ -353,8 +413,10 @@ fig.savefig("steady_state_outputs.png", dpi=200)
 plt.show()
 ```
 
+### AI Disclosure {.unnumbered}
 
+First of all, I did not use AI for writing *any* part of this (which explains the presumably high amounts of grammatical as well as orthographic errors). I do want to learn how to write a somewhat coherent paper, and this seemed like a good low-stakes opportunity to experiment also with the style of writing. Parts of the code (esp. plotting) were written with the help of GitHub Copilot, as I dont feel as comfortable as I should with Python. Addionally, I used Claude to check my derivations and the consistency of the model.
 
-{{< pagebreak >}}
+{{< pagebreak >}}  
 
 ## References
