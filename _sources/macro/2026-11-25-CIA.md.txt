@@ -1,0 +1,119 @@
+# 25.11.2026 New Keynesian
+
+**Note:** For Cash in Advance (CIA): see handwritten notes on derivation
+
+## Background
+
+Lucas Critique: Macro models dont include behavior of agents
+
+Reaction: New Keynesian with **microfoundations**
+
+- *Hall*: permament income hypotheses
+- *Woodford*: sticky prices 
+
+=> Nobel Prize 2026
+
+
+
+## Basics
+
+HH:
+
+- consumption + leisure
+- diversified goods (new!)
+- save in a nominal bond
+
+Firms
+
+- single good, labor as only input
+- monopolistic competiton (new!)
+- nominal rigidities (new!)
+
+
+
+
+
+### Utility
+
+$$
+E_0 \sum_t \beta^t u(C_t, 1-N_t)
+$$
+
+with $C_t$ = consumption index over goods, 
+
+$$
+C_t = \bigg(\int_0^1 C_t(i)^\frac{\epsilon-1}{\epsilon} di \bigg)^\frac{\epsilon-1}{\epsilon}
+$$
+
+- with i = quantity of good consumed by HH
+- e = elasticitiy of substitution (higher e => goods are less unique)
+
+
+
+monopolistic competition (Dixit-Stiglitz)
+
+- combination of imperfectly substitutable goods => aggregate good
+
+
+
+**Budget Constraint**
+$$
+\int_0^1 P_t(i) C_t(i) di + Q_t B_t \le B_{t-1}+ W_t N_t + T_t
+$$
+
+- P = price of goods
+- B = one period bonds with price *Q*
+- T = lump sum of profits 
+
+transversality = no reason to accumulate bonds and never consume them (in the long run were all dead)
+
+### Solution
+
+#### Proof of something
+
+Households maximize C for given Expenditures Z
+
+a lot of fancy maths, then somewhere:
+
+$$
+C_{A,B} = \frac{Z}{p_A^{1-e}+p_{A,B}^{1-e}} p^{-e}_{A,B}
+$$
+
+then something something, and we get
+
+$$
+P(t) = \bigg(\int_0^1 P_t(i)^{1-e}di \bigg)^\frac{1}{1-\epsilon}
+$$
+
+and 
+
+$$
+\int_0^1 P_t(i) C_t(i) di = P_t C_t
+$$
+
+=> easy
+
+### Maximizing
+
+$$
+L = E_0 \sum_t [\beta^t u(C_t, 1-N_t) - \lambda(P_t C_t + Q_t B_t - B_{t-1}-W_t N_t - T_t)]
+$$
+
+FOC
+
+$$
+1: U'_c = \lambda P_t \\
+2: U'_N = -\lambda W_t \\
+3: \lambda Q_t = \beta E(\lambda_{t-1}) \\
+$$
+
+rewritten as:
+
+**labor consumption tradeoff**
+$$
+\frac{-U'_N}{U'_C} = \frac{W_t}{P_t}
+$$
+**euler euqation**
+$$
+Q_t = \beta E_t \big( \frac{U'_C(_{t+1})}{U'_C(_{t+1}) \frac{P_t}{P_{t+1}}} \big) 
+$$

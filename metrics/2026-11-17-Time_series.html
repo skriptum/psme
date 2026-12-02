@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Stichwortverzeichnis" href="../genindex.html"><link rel="search" title="Suche" href="../search.html"><link rel="next" title="Stata Cheat Sheet" href="STATA_Sheet.html"><link rel="prev" title="11.11.2026 Panel 2: Applications" href="2026-11-11-Panel2.html">
+<link rel="index" title="Stichwortverzeichnis" href="../genindex.html"><link rel="search" title="Suche" href="../search.html"><link rel="next" title="01.12.2026 Discrete Choice Models" href="2026-12-01-Discrete-Choice.html"><link rel="prev" title="11.11.2026 Panel 2: Applications" href="2026-11-11-Panel2.html">
         <link rel="canonical" href="https://psme.martenw.com/metrics/2026-11-17-Time_series.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
@@ -206,6 +206,7 @@
 <li class="toctree-l2"><a class="reference internal" href="2026-11-04-Panel.html">Panel [2026/11/04]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="2026-11-11-Panel2.html">Panel2 [2026/11/11]</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Time series [2026/11/17]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026-12-01-Discrete-Choice.html">Discrete Choice [2026/12/01]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="STATA_Sheet.html">STATA Sheet</a></li>
 </ul>
 </li>
@@ -218,6 +219,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../macro/2026-10-21-AS.html">AS [2026/10/21]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../macro/2026-11-04-RBC.html">RBC [2026/11/04]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../macro/2026-11-18-RBC_Solution.html">RBC Solution [2026/11/18]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../macro/2026-11-25-CIA.html">CIA [2026/11/25]</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../micro/README.html">micro</a><input aria-label="Toggle navigation of micro" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -422,6 +424,23 @@ AIC = ln(\frac{SSR}{n}) + (k+1) \frac{\ln n}{n}
 <li><p>FD, logs, Hodrick-Prescott Filter, …</p></li>
 </ul>
 </section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">¶</a></h2>
+<p>Stpe by Step</p>
+<ol class="arabic simple">
+<li><p>Determine stochastic trend of Y</p>
+<ul class="simple">
+<li><p>Plot</p></li>
+<li><p>DF Test (intercept + trend)</p></li>
+</ul>
+</li>
+<li><p>DF test fails to reject =&gt; unit root</p>
+<ul class="simple">
+<li><p>stationary transformation (first Diff, logs, …filters)</p></li>
+</ul>
+</li>
+</ol>
+</section>
 </section>
 
         </article>
@@ -429,12 +448,12 @@ AIC = ln(\frac{SSR}{n}) + (k+1) \frac{\ln n}{n}
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="STATA_Sheet.html">
+          <a class="next-page" href="2026-12-01-Discrete-Choice.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Stata Cheat Sheet</div>
+                <div class="title">01.12.2026 Discrete Choice Models</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -486,6 +505,7 @@ AIC = ln(\frac{SSR}{n}) + (k+1) \frac{\ln n}{n}
 </ul>
 </li>
 <li><a class="reference internal" href="#non-stationarity">Non-stationarity</a></li>
+<li><a class="reference internal" href="#summary">Summary</a></li>
 </ul>
 </li>
 </ul>

@@ -175,3 +175,15 @@ $$
 If unit root => use stationary transformation
 
 - FD, logs, Hodrick-Prescott Filter, ...
+
+
+
+## Summary
+
+Stpe by Step
+
+1. Determine stochastic trend of Y
+   - Plot
+   - DF Test (intercept + trend)
+2. DF test fails to reject => unit root
+   - stationary transformation (first Diff, logs, ...filters)

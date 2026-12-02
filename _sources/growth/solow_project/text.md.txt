@@ -6,6 +6,21 @@
 
 ## Motivation
 
+Starter question:
+
+- Should a society spend its resources on the military or on other priorities?
+  - a question as old as time
+  - from the bibel to current political debates
+- the tradeoff between different priorities
+  - either protect the population and the economy from 
+  - or invest in consumer / production goods itself, for example in the role of more teachers
+  - the above quote by american president Dwight D eisenhower = exemplifies this tradeoff 
+- opens up the difficult question: how much of a countries resources should be spent on the military?
+
+
+
+
+
 
 
 > The cost of one modern heavy bomber is this: a modern brick school in more than 30 cities. It is two electric power plants, each serving a town of 60,000 population. It is two fine, fully equipped hospitals. It is some fifty miles of concrete pavement.
@@ -66,6 +81,21 @@ This paper
 - answer to the question: why do policymakers invest in the military?
 
 
+
+
+
+
+
+I choose education spending, because 
+
+- often in public debates as the victim of military spending
+  - budget repriorisation (e.g france @cosnardRearmamentDriveForces2025 or germany @hoyerUnlikelyRiseGermanys2023)
+  - defense = only budget item allowed to grow, while all others have to shrink
+- literature @mintzGunsButterIndirect1991 significant indirect long term effects between the two
+- maps easier to the decision between 
+  - militry = short term protetction
+  - and long term investment = in the form human capital 
+  - assume, that military spending impedes on the non-consumption part of the economy
 
 
 
@@ -376,9 +406,11 @@ Only flow variable m
 - as stock will be proportional to the flow
 - and complicates the model, new law of motion
 
+= no transition path modeling possible, would be interesting => future expansion
 
 
-Disappearance of military spending
+
+MIlitary Spending not in production function
 
 - spillover effects of military spending
 - and income back to population, eg in the form of soldier pay
@@ -397,6 +429,18 @@ model could be extended
 
 
 
+Same z for both stocks of human capital
+
+- one assumption: could be that war destroys physical capital more than human
+- on the other hand: 
+  - refugee emigration: very high effect of war on human capital
+- exact difference: up for debate, different between countries in war
+  - oversued example of ukraine: 10% of physical capital destroyed
+  - and XX% of population fled into other countries
+- assumption for simplicity holds
+
+
+
 And as any neoclassical model
 
 - Assumptions of Rationality
@@ -405,7 +449,11 @@ And as any neoclassical model
 
 
 
+=> related to measurability of z_0: political estimation
+
 ### Politics 
+
+
 
 This model: can explain why there are political differences about military spending
 
