@@ -6,8 +6,6 @@ Problem:
   - depends on economic growth
   - as well as political factors of major shareholder (US)
 - controlling for covariates = some extent possible to mitigate endogeneity
-- omitted variable bias persists = some unobservables are hard to correct for
-  - => literature how?
 
 
 
@@ -29,7 +27,7 @@ Ineq_{it} = \beta \widehat{IMFprogram_{it}} + \gamma IMFprob_{it} + \\ X' \alpha
 $$
 
 
-kind of shift-share instrumnet, inspired by Bartik, Nunn, Lang
+kind of shift-share instrumnet, inspired by Nunn, Lang
 
 
 
@@ -43,7 +41,7 @@ Explanation
 
 
 
-Standard Covariates (from Forster et al (2019))
+Standard Inequality Covariates (from Forster et al (2019))
 
 - GDP per cap (log) 
 - education measure (Avg years of schooling)

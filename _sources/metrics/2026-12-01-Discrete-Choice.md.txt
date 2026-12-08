@@ -82,3 +82,31 @@ requires Y to be Normal distribution: $\mathcal{N} (0,1)$
 - then use $Pr(Z < x) = \Phi(x)$ to 
 
  
+
+## Log-Likelihood
+
+Maximum Likelihood Estimator: value that maximizes the likelihood function
+
+- observer random sample from true sample
+- density is known up to some parameter b
+- MLE : estimate that 
+- smaller the sample => worse the estimation
+
+
+
+
+
+- most efficient estimator
+- natural estimation for probabilities
+
+
+
+
+
+Measures of Fit
+
+1. Fraction correctly predicted 
+2. Pseudo R2: improvment in the model compared to having no X
+   - $1-L_{ur}/L_{cst}$
+   - UR = unrestrided, CST = constant
+   - added vaue=

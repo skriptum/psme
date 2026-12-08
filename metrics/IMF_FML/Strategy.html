@@ -207,6 +207,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../2026-11-11-Panel2.html">Panel2 [2026/11/11]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../2026-11-17-Time_series.html">Time series [2026/11/17]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../2026-12-01-Discrete-Choice.html">Discrete Choice [2026/12/01]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2026-12-08-DCM-2.html">DCM 2 [2026/12/08]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../STATA_Sheet.html">STATA Sheet</a></li>
 </ul>
 </li>
@@ -218,7 +219,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../../macro/2026-10-14-Medium-run.html">Medium run [2026/10/14]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../macro/2026-10-21-AS.html">AS [2026/10/21]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../macro/2026-11-04-RBC.html">RBC [2026/11/04]</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../macro/2026-11-18-RBC_Solution.html">RBC Solution [2026/11/18]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../macro/2026-11-25-CIA.html">CIA [2026/11/25]</a></li>
 </ul>
 </li>
@@ -279,11 +279,6 @@
 </ul>
 </li>
 <li><p>controlling for covariates = some extent possible to mitigate endogeneity</p></li>
-<li><p>omitted variable bias persists = some unobservables are hard to correct for</p>
-<ul>
-<li><p>=&gt; literature how?</p></li>
-</ul>
-</li>
 </ul>
 <section id="instrument">
 <h2>Instrument<a class="headerlink" href="#instrument" title="Link to this heading">¶</a></h2>
@@ -300,7 +295,7 @@ IMFprogram_{it} = \alpha_1[IMFPprob_{it} \times log(IMFLiquidity)] + IMFprob_{it
 $<span class="math notranslate nohighlight">\(
 Ineq_{it} = \beta \widehat{IMFprogram_{it}} + \gamma IMFprob_{it} + \\ X' \alpha_3 + \delta_i + \tau_t + u_{it}
 \)</span>$</p>
-<p>kind of shift-share instrumnet, inspired by Bartik, Nunn, Lang</p>
+<p>kind of shift-share instrumnet, inspired by Nunn, Lang</p>
 <p>Explanation</p>
 <ul class="simple">
 <li><p>variation can be explained by variation in liquidty available to the IMF</p></li>
@@ -310,7 +305,7 @@ Ineq_{it} = \beta \widehat{IMFprogram_{it}} + \gamma IMFprob_{it} + \\ X' \alpha
 </ul>
 </li>
 </ul>
-<p>Standard Covariates (from Forster et al (2019))</p>
+<p>Standard Inequality Covariates (from Forster et al (2019))</p>
 <ul class="simple">
 <li><p>GDP per cap (log)</p></li>
 <li><p>education measure (Avg years of schooling)</p></li>

@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Stichwortverzeichnis" href="../genindex.html"><link rel="search" title="Suche" href="../search.html"><link rel="next" title="Stata Cheat Sheet" href="STATA_Sheet.html"><link rel="prev" title="17.11.2026 Time Series" href="2026-11-17-Time_series.html">
+<link rel="index" title="Stichwortverzeichnis" href="../genindex.html"><link rel="search" title="Suche" href="../search.html"><link rel="next" title="08.12.2026 DCM 2" href="2026-12-08-DCM-2.html"><link rel="prev" title="17.11.2026 Time Series" href="2026-11-17-Time_series.html">
         <link rel="canonical" href="https://psme.martenw.com/metrics/2026-12-01-Discrete-Choice.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
@@ -207,6 +207,7 @@
 <li class="toctree-l2"><a class="reference internal" href="2026-11-11-Panel2.html">Panel2 [2026/11/11]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="2026-11-17-Time_series.html">Time series [2026/11/17]</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Discrete Choice [2026/12/01]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026-12-08-DCM-2.html">DCM 2 [2026/12/08]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="STATA_Sheet.html">STATA Sheet</a></li>
 </ul>
 </li>
@@ -218,7 +219,6 @@
 <li class="toctree-l2"><a class="reference internal" href="../macro/2026-10-14-Medium-run.html">Medium run [2026/10/14]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../macro/2026-10-21-AS.html">AS [2026/10/21]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../macro/2026-11-04-RBC.html">RBC [2026/11/04]</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../macro/2026-11-18-RBC_Solution.html">RBC Solution [2026/11/18]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../macro/2026-11-25-CIA.html">CIA [2026/11/25]</a></li>
 </ul>
 </li>
@@ -345,6 +345,29 @@ G = cumulative distributive function of error term (integral of density)</p>
 <li><p>then use <span class="math notranslate nohighlight">\(Pr(Z &lt; x) = \Phi(x)\)</span> to</p></li>
 </ul>
 </section>
+<section id="log-likelihood">
+<h2>Log-Likelihood<a class="headerlink" href="#log-likelihood" title="Link to this heading">¶</a></h2>
+<p>Maximum Likelihood Estimator: value that maximizes the likelihood function</p>
+<ul class="simple">
+<li><p>observer random sample from true sample</p></li>
+<li><p>density is known up to some parameter b</p></li>
+<li><p>MLE : estimate that</p></li>
+<li><p>smaller the sample =&gt; worse the estimation</p></li>
+<li><p>most efficient estimator</p></li>
+<li><p>natural estimation for probabilities</p></li>
+</ul>
+<p>Measures of Fit</p>
+<ol class="arabic simple">
+<li><p>Fraction correctly predicted</p></li>
+<li><p>Pseudo R2: improvment in the model compared to having no X</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(1-L_{ur}/L_{cst}\)</span></p></li>
+<li><p>UR = unrestrided, CST = constant</p></li>
+<li><p>added vaue=</p></li>
+</ul>
+</li>
+</ol>
+</section>
 </section>
 
         </article>
@@ -352,12 +375,12 @@ G = cumulative distributive function of error term (integral of density)</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="STATA_Sheet.html">
+          <a class="next-page" href="2026-12-08-DCM-2.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Stata Cheat Sheet</div>
+                <div class="title">08.12.2026 DCM 2</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -405,6 +428,7 @@ G = cumulative distributive function of error term (integral of density)</p>
 <li><a class="reference internal" href="#">01.12.2026 Discrete Choice Models</a><ul>
 <li><a class="reference internal" href="#linear-probability-model">Linear Probability Model</a></li>
 <li><a class="reference internal" href="#probit-logit-models">Probit - Logit Models</a></li>
+<li><a class="reference internal" href="#log-likelihood">Log-Likelihood</a></li>
 </ul>
 </li>
 </ul>
