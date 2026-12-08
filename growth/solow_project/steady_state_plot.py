@@ -2,6 +2,10 @@
 # Paramters
 import numpy as np
 import matplotlib.pyplot as plt
+import scienceplots
+
+plt.style.use(['science','no-latex'])
+#%%
 
 ALPHA = 1 / 3      # output elasticity of physical capital
 BETA = 1 / 3       # output elasticity of human capital (need ALPHA + BETA < 1)
@@ -64,21 +68,21 @@ print(f"m for h optimum: {optimal()[2]:.4f}")
 
 #%% 
 # Plot ---------------------------------------------------------
-fig, ax = plt.subplots(figsize=(8, 5))
+fig, ax = plt.subplots(figsize=(4, 4))
 
 # Three series
-ax.plot(m_grid * 100, y_idx, color="#2a78d6", 
+ax.plot(m_grid * 100, y_idx, color="#d62a2a", 
         lw=2.2, ls="-", label="Income $y^*$")
-ax.plot(m_grid * 100, k_idx, color="#1baf7a", 
+ax.plot(m_grid * 100, k_idx, color="#737373", 
         lw=2.0, ls="--", label="Physical capital $k^*$")
-ax.plot(m_grid * 100, h_idx, color="#eb6834", 
+ax.plot(m_grid * 100, h_idx, color="#a9a9a9", 
         lw=2.0, ls=":", label="Human capital $h^*$")
 
 # Baseline: no military spending
 ax.axhline(100, color="gray", lw=0.8, alpha=0.6)
 
 # Optimal share, marked on the income curve
-ax.plot(m_star * 100, y_star_idx, "o", color="#2a78d6", 
+ax.plot(m_star * 100, y_star_idx, "o", color="#d62a2a", 
         ms=9, mec="white", mew=1.5, zorder=5)
 ax.annotate(f"optimum $m^*$ = {m_star * 100:.1f}%",
             xy=(m_star * 100, y_star_idx),

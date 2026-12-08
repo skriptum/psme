@@ -1,0 +1,24 @@
+\begin{table}[htbp]\centering
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\caption{First stage: dependent variable = IMF program (0/1)}
+\begin{tabular}{l*{3}{c}}
+\toprule
+                    &\multicolumn{1}{c}{(1)}&\multicolumn{1}{c}{(2)}&\multicolumn{1}{c}{(3)}\\
+                    &\multicolumn{1}{c}{No controls}&\multicolumn{1}{c}{With controls}&\multicolumn{1}{c}{only NC}\\
+\midrule
+IMF probability x IMF liquidity&      -0.243\sym{***}&      -0.171\sym{***}&      -0.281\sym{***}\\
+                    &     (0.030)         &     (0.047)         &     (0.039)         \\
+\addlinespace
+IMF probability     &       2.373\sym{***}&       2.200\sym{***}&       2.531\sym{***}\\
+                    &     (0.168)         &     (0.246)         &     (0.191)         \\
+\midrule
+Observations        &        9502         &        3892         &        9502         \\
+Countries           &     201.000         &     165.000         &     201.000         \\
+First-stage F (instrument)&      63.680         &      13.217         &      52.493         \\
+Controls            &          No         &         Yes         &          No         \\
+Years               &   1973-2024         &   1973-2024         &   1973-2024         \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize Linear probability model (fixed effects, 'xtreg, fe').}\\
+\multicolumn{4}{l}{\footnotesize Standard errors clustered by country in parentheses.}\\
+\end{tabular}
+\end{table}

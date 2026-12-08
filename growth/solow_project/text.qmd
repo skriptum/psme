@@ -2,8 +2,9 @@
 format: 
   pdf:
     number-sections: true
+    fontsize: 11pt
 toc: true
-toc-depth: 1
+toc-depth: 2
 title: "Tanks or Teachers?"
 subtitle: "Military spending trade-offs and the Solow model"
 author: "Marten WALK"
@@ -52,9 +53,21 @@ $$
 G = t Y \text{ with } \tau = m+e
 $$
 
-Spending on the military protects the economy's production factors, e.g from physical destruction or lost human capital due to conscription. Spending more on the military protects better. This can be thought of in two different ways: either as a deterrence, with a larger military spending reducing the ex-ante risk of war breaking out, or as a better protection ex-post against destruction in case of war (think air-defense systems). 
+### Modeling the military
 
-Therefore, I define a function $z(m)$, that describes this relationship. $z(m)$ can be thought of as the "war risk". A plausible function has to fulfill at least three requirements:
+Spending on the military protects the economy's production factors, e.g from physical destruction or lost human capital due to conscription. This can be thought of in two different ways: either as a deterrence, with a larger military spending reducing the ex-ante risk of war breaking out, or as a better protection ex-post against destruction in case of war (think air-defense systems). 
+
+Therefore, I define a function $z(m)$, which I add to the respective laws of motion for human and physical capital. For simplicity, I assume that $z(m)$ is the same for both stocks of capital.
+
+$$
+\dot{k} = \overbrace{s(1-t)y}^{\text{investment}} - \overbrace{(n+d)k}^{\text{depreciation}} - \overbrace{z(m)k}^{\text{war risk}}
+$$
+
+$$
+\dot{h} = \overbrace{(t-m)y}^{\text{education spending}} - (n+d)h-z(m)h
+$$
+
+A plausible function of this war risk has to fulfill at least three requirements:
 
 1. A higher spending on military should reduce the war risk: $z'(m) < 0$. To put it simply, more tanks protect better.
 2. There are diminishing returns on military spending. The 1000th tank will not provide as much protection as the first one: $z''(m) > 0$
@@ -68,19 +81,9 @@ z(m) = z_0 e^{-\sigma m}
 }
 $$
 
-$\sigma$ is a measurement of the effectiveness of military spending. It represents the fact that there are ways to spend on the military that have a stronger deterrence effect (e.g nuclear weapons) or provide better protection (e.g advanced air-defense systems) than others, and therefore are more effective to reduce the war risk. Note that there are myriad ways to model the relationship between $z$ and $m$, which could change the behavior of the model quite significantly (i.e different functional forms). I would posit though, that this characterisation is a plausible assumption, and behaves intuitively as one would expect. 
+$\sigma$ is a measurement of the effectiveness of military spending. It represents the fact that there are ways to spend on the military that have a stronger deterrence effect (e.g nuclear weapons) or provide better protection (e.g advanced air-defense systems) than others, and therefore are more effective to reduce the war risk. 
 
-$z(m)$ is now added to the respective laws of motion for human and physical capital. For simplicity, I assume that $z(m)$ is the same for both stocks of capital.
-
-$$
-\dot{k} = \overbrace{s(1-t)y}^{\text{investment}} - \overbrace{(n+d)k}^{\text{depreciation}} - \overbrace{z(m)k}^{\text{war risk}}
-$$
-
-
-
-$$
-\dot{h} = \overbrace{(t-m)y}^{\text{education spending}} - (n+d)h-z(m)h
-$$
+Note that there are myriad ways to model the relationship between $z$ and $m$, which could change the behavior of the model quite significantly (i.e different functional forms). I would posit though, that this characterisation is a plausible assumption, and behaves intuitively as one would expect. 
 
 
 
@@ -136,8 +139,6 @@ $$
 
 After substituting $D'(m) = -\sigma z(m)$ and $D(m) = (n+d)+z(m)$, this yields
 
-### The steady state
-
 $$
 \boxed{
 (\alpha+\beta)\cdot \sigma \cdot \frac{ z(m)}{n+d+z(m)}
@@ -152,15 +153,11 @@ The left side is the proportional gain in steady-state output from one more unit
 
 This provides an intuitive explanation: military spending is rational if the marginal benefit of protection outweighs the marginal cost of diverted spending. This also tells us that war risk has to be above a certain treshold value for any military spending to be rational. [^1]
 
-[^1]: Taking $MB(0) > MC(0)$, I get: 
+[^1]: To get this critical value, using $MB(0) > MC(0)$, I get: 
 $$
-\frac{(\alpha+\beta)\sigma z_0}{n+d+z_0}
->
-\frac{\beta}{t}
-$$
-which simplifies to 
-$$
-z_0\,\bigl[(\alpha+\beta)\,\sigma\, t - \beta\bigr] > \beta\,(n+d)
+\frac{(\alpha+\beta)\sigma z_0}{n+d+z_0} > \frac{\beta}{t}
+\\
+\to z_0\,\bigl[(\alpha+\beta)\,\sigma\, t - \beta\bigr] > \beta\,(n+d)
 $$
 resulting in 
 $$
@@ -171,9 +168,9 @@ $$ {#eq-z0crit}
 
 ## A numerical example
 
-### Parameter assumptions
+### Parameter Assumptions
 
-To illustrate the mechanics of this model, I will continue with a numerical example. I take values established in the literature ($\alpha = \beta = 1/3; n+d=0.05$) as well as the [latest World Bank data on world average tax revenue](https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS) as percentage of GDP ($t = 13.9%$). The latter is a very strong simplification, as the model assumes that revenue is only spent on military and education as well as taking the very skewed measure of global average. For illustrative purposes, it nonetheless fulfills the role. 
+To illustrate the mechanics of this model, I will continue with a numerical example. I take values established in the literature ($\alpha = \beta = 1/3; n+d=0.05$) as well as the [latest World Bank data on world average tax revenue](https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS) as percentage of GDP ($t = 13.9\%$). The latter is a very strong simplification, as the model assumes that revenue is only spent on military and education as well as taking the very skewed measure of global average. For illustrative purposes, it nonetheless fulfills the role. 
 
 The more difficult question is in setting a $\sigma$. The simplest version of $\sigma=1$ does not yield a feasible $z_0^{crit}$ between 0 and 1. For simplicity, I therefore assume that $\sigma=10$. This is a high value, as a one percentage point increase in military spending lowers the war risk by about 10 percent [^2]
 
@@ -189,8 +186,6 @@ $$
 
 
 
-### Numerical solution 
-
 Solving for different values of the war risk $z_0$ yields the following optimal miliatry spending and education spending. I also report the income gain in these scenarios compared with no military. [^3]
 
 ::: {#tbl-results}
@@ -205,24 +200,29 @@ Optimal military shares given different threat levels ($\sigma=10$)
 
 :::
 
-As expected, a higher threat $z_0$ raises the optimal military share $m$. In the optimal scenario with a given $z_0 = 0.1$, close to five percent of output would be spent on the military (very similar to the NATO target). This spending would raise the economy's output by 17.7% compared to having no military.
+As expected, a higher threat $z_0$ raises the optimal military share $m$.  Given $z_0 = 0.1$, optimal military spending would be close to five percent of output (resembling the NATO target). This spending would raise the economy's output by 17.7% compared to having no military.
 
 Military spending also exhibits diminishing marginal returns. Increasing $z_0$ from 10% to 20% does not lead to an equivalent increase in $m^*$, altough it more than doubles the income gain compared to no military spending. 
 
-[^3]: The code for the table can be found in @sec-python-1 
-
+[^3]: The code for the table can be found in the Appendix 
 
 ### Graphical Representation
 
-@fig-m plots the steady-state paths for output, physical capital, and human capital over different military shares (with $z_0=0.1, \sigma=10)$. The y-axis is presented as the steady-state value of $k^*,y^*,h^*$ given $m$, divided by it's value with no military spending. As calculated above, $m^* = 4.8\%$ of output, with an income gain of 17.7%. At this optimum, the relative values of $k^*$ and $h^*$ are 158.2 and 103.1 respectively.
+::: {layout-ncol=2}
+
+![Income given $z_0$ levels](./income_by_z0_levels.png){#fig-paths}
+
+![Steady-state outputs with $z_0=0.1$](steady_state_outputs.png){#fig-m}
+
+:::
+
+In @fig-paths, the different paths for steady-state income $y^*$ given different values of $z_0$ are shown. It plots income relative to a peaceful state, where there is no war risk, dependent on different values of $m$. As expected from the table, higher risk of war reduces income in the economy. At $z_0=5\%$, the depreciation rate in the economy essentially doubles, pushing the optimal steady state income $y^*(m^*)_{z_0=0.05}$ to a quarter of the peaceful state. The effect is even more pronounced for $z_0$ equal to 10% and 20%, with income reduced to 13.1% and 5.6% of peaceful income respectively. This is in the territory of an existential threat, an important factor to keep in mind when interpreting the optimal value of $m^*$.
+
+@fig-m zooms in on the steady-state paths for $z_0=10\%$. The y-axis is presented as the steady-state value of $k^*,y^*,h^*$ given $m$, divided by it's value with no military spending. As calculated above, $m^* = 4.8\%$ of output, with an income gain of 17.7%. At this optimum, the relative values of $k^*$ and $h^*$ are 158.2 and 103.1 respectively.
 
 The path for steady-state human capital peaks below the optimal military share. As a higher military spending crowds out spending on education from tax revenues, the human capital gain of protection is decreasing faster than total output. 
 
-This reduction is offset by increased physical capital. The steady-state values of $k^*$ are maximised at $m = 7.16\%$ (compared to 2.8% for $h^*$). As physical capital investments are not impacted by higher military spending, the relative value of $k^*$ continues to grow for much longer than human capital, before being impacted by lower total output. 
-
-![Steady-state outputs by military share ($z_0=0.1, \sigma=10$)](steady_state_outputs.png){#fig-m}
-
-{{< pagebreak >}}
+This reduction is offset by increased physical capital. The steady-state values of $k^*$ are maximised at $m = 7.16\%$ (compared to 2.8% for $h^*$). As physical capital investments are only indirectly impacted by higher military spending, the relative value of $k^*$ continues to grow for much longer than human capital, before being impacted by lower total output.
 
 ## Discussion
 
@@ -240,7 +240,7 @@ As most neoclassical approaches, this model relies on the assumption of rational
 
 ### Political implications
 
-This is related to another limitation: $z_0$ is not measurable, but rather an estimation by policymakers. But it is also an insight the model provides. Different attitudes towards military spending among different parties in a democracy might be dependent on the perceived threat. Groups that favor higher budgets could perceive the risk of being invaded as higher than ones that are are in favor of lower military spending. This is consistent with evidence from german surveys, which show that voters of parties that oppose a budgetary expansion of the the Bundeswehr (the german army) think of Russia as less of a threat than voters of other parties (@ZwischenKriegsangstUnd2024).
+This is related to another limitation: $z_0$ is not measurable, but rather an estimation by policymakers. However, this is also an insight the model provides. Different attitudes towards military spending among different parties in a democracy might be dependent on the perceived threat. Groups that favor higher budgets could perceive the risk of being invaded as higher than ones that are are in favor of lower military spending. This is consistent with evidence from german surveys, which show that voters of parties that oppose a budgetary expansion of the the Bundeswehr (the german army) think of Russia as less of a threat than voters of other parties (@ZwischenKriegsangstUnd2024).
 
 The years of the peace-dividend after the end of the Cold War, with lower military spending, could therefore be thought of as a reaction to this. There was a common understanding across the political spectrum about the so-called "End of History", with one global hegemon securing global peace, and therefore a reduced need of military spending.
 
@@ -270,152 +270,23 @@ To conclude, let me return to another passage from the speech quoted in the begi
 
 ## Appendix {.unnumbered}
 
-### Python code for Table 1 {#sec-python-1 .unnumbered}
-
-```python
-#%%
-import numpy as np
-import pandas as pd
-
-# Parametrs
-alpha = beta = 1 / 3     # output elasticities of physical and human capital
-A = 0.05                 # ordinary depreciation (n + delta)
-sigma = 10               # effectiveness of military spending
-tau = 0.139              # total tax share of GDP (military + education)
-
-#%%
-def income(m, z0):
-    """Steady-state income"""
-    D = A + z0 * np.exp(-sigma * m) # total depreciation
-    return ((tau - m)**beta*D**(-(alpha+beta)))**(1 / (1-alpha-beta))
-
-m_grid = np.linspace(0, tau * 0.999, 20000) # candidate military shares
-
-#%%
-rows = []
-for z0 in [0.00, 0.05, 0.10, 0.20]:
-    y = income(m_grid, z0)
-    m_star = m_grid[np.argmax(y)] # m max over the grid of all values
-    gain = income(m_star, z0) / income(0, z0) - 1 # income at m* relative
-    rows.append({
-        "Threat z0 (%)": 100 * z0,
-        "Optimal military share m* (% GDP)": round(100 * m_star, 2),
-        "Education spending (% GDP)": round(100 * (tau - m_star), 2),
-        "Income gain vs m = 0 (%)": round(100 * gain, 1),
-    })
-
-#%%
-# differnt formats
-print(pd.DataFrame(rows).to_markdown(index=False))
-print(pd.DataFrame(rows).to_latex(index=False, float_format="%.2f"))
-```
-
-### Python code for Figure 1 {#sec-python-2 .unnumbered}
-
-```python
-#%% 
-# Paramters
-import numpy as np
-import matplotlib.pyplot as plt
-
-ALPHA = 1 / 3      # output elasticity of physical capital
-BETA = 1 / 3       # output elasticity of human capital (need ALPHA + BETA < 1)
-A = 0.05           # ordinary depreciation + population growth (n + delta)
-SIGMA = 10.0       # effectiveness of military spending
-TAU = 0.139        # total tax share of GDP (military + education)
-S = 0.10           # savings rate (only scales levels, cancels in the indices)
-Z0 = 0.10          # expected yearly war loss with no military (the threat)
-M_MAX = 0.12       # upper end of the plotted range (must be below TAU)
-
-#%%
-# Functions ---------------------------------------------------------
-def steady_state(m, z0=Z0):
-    """SS of the model"""
-    D = A + z0 * np.exp(-SIGMA * m)
-    c = S * (1 - TAU)                                   
-    exponent = 1 / (1 - ALPHA - BETA)
-    y = (c**ALPHA * (TAU - m)**BETA * D**(-(ALPHA + BETA)))**exponent
-    k = c * y / D
-    h = (TAU - m) * y / D
-    return y, k, h
-
-
-def optimal(z0=Z0, n_grid=24001):
-    """
-    maximize over a grid of numbers
-    """
-    grid = np.linspace(0, TAU * 0.999, n_grid)
-    y, k, h = steady_state(grid, z0)
-    return (
-        grid[np.argmax(y)],
-        grid[np.argmax(k)],
-        grid[np.argmax(h)],
-    )
-
-#%%
-# Computations ---------------------------------------------------------
-m_grid = np.linspace(0, M_MAX, 241)
-y, k, h = steady_state(m_grid)
-
-# Index each series to its own value at m = 0 (first grid point)
-y_idx = y / y[0] * 100
-k_idx = k / k[0] * 100
-h_idx = h / h[0] * 100
-
-m_star = optimal()[0]
-y_star_idx = steady_state(m_star)[0] / y[0] * 100
-k_star_idx = steady_state(m_star)[1] / k[0] * 100
-h_star_idx = steady_state(m_star)[2] / h[0] * 100
-
-# print some values
-print(f"m* = {m_star:.4f}")
-print(f"y at m*: {y_star_idx:.1f} (m = 0 -> 100)")
-print(f"k at m*: {k_star_idx:.1f}")
-print(f"H at m*: {h_star_idx:.1f}")
-
-print(f"m for k optimum: {optimal()[1]:.4f}")
-print(f"m for h optimum: {optimal()[2]:.4f}")
-
-
-#%% 
-# Plot ---------------------------------------------------------
-fig, ax = plt.subplots(figsize=(8, 5))
-
-# Three series
-ax.plot(m_grid * 100, y_idx, color="#2a78d6", 
-        lw=2.2, ls="-", label="Income $y^*$")
-ax.plot(m_grid * 100, k_idx, color="#1baf7a", 
-        lw=2.0, ls="--", label="Physical capital $k^*$")
-ax.plot(m_grid * 100, h_idx, color="#eb6834", 
-        lw=2.0, ls=":", label="Human capital $h^*$")
-
-# Baseline: no military spending
-ax.axhline(100, color="gray", lw=0.8, alpha=0.6)
-
-# Optimal share, marked on the income curve
-ax.plot(m_star * 100, y_star_idx, "o", color="#2a78d6", 
-        ms=9, mec="white", mew=1.5, zorder=5)
-ax.annotate(f"optimum $m^*$ = {m_star * 100:.1f}%",
-            xy=(m_star * 100, y_star_idx),
-            xytext=(m_star * 100 + 0.6, y_star_idx + 12),
-            arrowprops=dict(arrowstyle="-", color="gray"), fontsize=10)
-
-
-ax.set_xlabel("Military share of GDP (%)")
-ax.set_ylabel("Steady state, index (m = 0 → 100)")
-ax.set_xlim(0, M_MAX * 100)
-ax.set_ylim(bottom=0)
-ax.grid(alpha=0.25)
-ax.legend(frameon=False, loc="lower left")
-
-fig.tight_layout()
-fig.savefig("steady_state_outputs.png", dpi=200)
-plt.show()
-```
-
 ### AI Disclosure {.unnumbered}
 
-First of all, I did not use AI for writing *any* part of this (which explains the presumably high amounts of grammatical as well as orthographic errors). I do want to learn how to write a somewhat coherent paper, and this seemed like a good low-stakes opportunity to experiment also with the style of writing. Parts of the code (esp. plotting) were written with the help of GitHub Copilot, as I dont feel as comfortable as I should with Python. Addionally, I used Claude to check my derivations and the consistency of the model.
+First of all, I did not use AI for writing *any* part of this (which explains the presumably high amounts of grammatical as well as orthographic errors). I do want to learn how to write a somewhat coherent paper, and this seemed like a good low-stakes opportunity to experiment, also with the style of writing. Parts of the code (esp. plotting) were written with the help of GitHub Copilot, as I dont feel as comfortable as I should with Python. Addionally, I used Claude to check my derivations and the consistency of the model.
+
+### Python code for @tbl-results and @fig-paths {#sec-pythontable .unnumbered}
+
+```python
+{{< include optimal_m_table.py >}}
+```
+
+{{< pagebreak >}}
+
+### Python code for @fig-m {#sec-pythonfigure .unnumbered}
+
+```python
+{{< include steady_state_plot.py >}}
+```
 
 {{< pagebreak >}}  
 

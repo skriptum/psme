@@ -28,6 +28,8 @@ subtrees:
         title: Time series [2026/11/17]
       - file: metrics/2026-12-01-Discrete-Choice.md
         title: Discrete Choice [2026/12/01]
+      - file: metrics/2026-12-08-DCM-2.md
+        title: DCM 2 [2026/12/08]
       - file: metrics/STATA_Sheet.md
         title: STATA Sheet 
 
@@ -49,8 +51,6 @@ subtrees:
         title: AS [2026/10/21]
       - file: macro/2026-11-04-RBC.md
         title: RBC [2026/11/04]
-      - file: macro/2026-11-18-RBC_Solution.md
-        title: RBC Solution [2026/11/18]
       - file: macro/2026-11-25-CIA.md
         title: CIA [2026/11/25]
 

@@ -8,8 +8,8 @@ clear mata
 capture log close
 clear
 
-*MARTENs path
-cd "~/blablabla/"
+*MARTENs path (ADJUST)
+cd "~/Documents/psme/metrics/IMF_FML/01_stata"
 
 * Global Variables for STATA 
 global dirraw "./data/raw/"
