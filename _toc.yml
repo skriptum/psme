@@ -26,6 +26,8 @@ subtrees:
         title: Panel2 [2026/11/11]
       - file: metrics/2026-11-17-Time_series.md
         title: Time series [2026/11/17]
+      - file: metrics/2026-11-24-IV.md
+        title: IV [2026/11/24]
       - file: metrics/2026-12-01-Discrete-Choice.md
         title: Discrete Choice [2026/12/01]
       - file: metrics/2026-12-08-DCM-2.md
@@ -53,6 +55,8 @@ subtrees:
         title: RBC [2026/11/04]
       - file: macro/2026-11-25-CIA.md
         title: CIA [2026/11/25]
+      - file: macro/2026-12-09-Barro-Gordon.md
+        title: Barro Gordon [2026/12/09]
 
     - file: micro/README
       title: "micro"
